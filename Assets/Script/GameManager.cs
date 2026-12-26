@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
         if (isGameOver && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            
         }
     }
 
@@ -28,7 +29,7 @@ public class GameManager : MonoBehaviour
         isGameOver = true;
         playerMovement.enabled = false;
         gameOverText.SetActive(true);
-        
 
+        ScoreManager.instance.SaveHighScore();
     }
 }
