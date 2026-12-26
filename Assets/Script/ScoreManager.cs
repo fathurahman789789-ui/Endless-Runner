@@ -8,7 +8,6 @@ public class ScoreManager : MonoBehaviour
     public TMP_Text distanceText;
     public TMP_Text highScoreText;
     public Transform player;
-
     
     private int distance = 0;
     private int highScore = 0;

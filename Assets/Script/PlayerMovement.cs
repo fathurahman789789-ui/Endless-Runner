@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public Animator animator;
+
     public float forwardSpeed = 8f;
     public float sideSpeed = 6f;
     public float laneLimit = 3.5f;
@@ -37,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (jumpPressed && isGrounded)
         {
+            if (animator != null) animator.SetTrigger("jumpTrigger");
             verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
             isGrounded = false;
         }

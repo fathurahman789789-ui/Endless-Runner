@@ -27,9 +27,11 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         isGameOver = true;
+        playerMovement.animator.SetTrigger("Crash");
         playerMovement.enabled = false;
         gameOverText.SetActive(true);
 
         ScoreManager.instance.SaveHighScore();
+        
     }
 }
